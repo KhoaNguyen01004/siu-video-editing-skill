@@ -7,6 +7,8 @@ description: Complete method, house style and CapCut toolkit for editing videos 
 
 A SIU video is finished when (1) the client approves the picture and sound, and (2) the client can open **our CapCut
 project** on their own PC and edit it. The client publishes from that project, so it is the product, not a by-product.
+**Deliverable = the CapCut project zip only. Do NOT export / master / preview an MP4** (user, 2026-11-27: "không cần phải
+export ra video nữa, rất tốn thời gian… tôi sẽ tự vào CapCut xem và tự export"). The user reviews and exports in CapCut.
 
 ## Read first
 - `references/lessons-learned.md`: 45+ mistakes from three projects, each with its root cause and the check that prevents it.
@@ -15,13 +17,22 @@ project** on their own PC and edit it. The client publishes from that project, s
 
 ## Non-negotiables (each one cost a revision)
 1. **CapCut-first.** Build the edit as a layered CapCut draft from one Python source of truth (`templates/build_template.py`
-   + `scripts/capcut_kit.py`), export the MP4 from CapCut. Anything only in a Remotion/ffmpeg render never reaches the client.
+   + `scripts/capcut_kit.py`). Anything only in a Remotion/ffmpeg render never reaches the client. No MP4 export by us
+   (the user exports); QA = install test + still checks (see Workflow 5).
 2. **The best real-sound brand moment in the first 3 s** (chant, cheer, greeting), then a fast montage, then the title.
    ≤ 60 s unless told otherwise. Cut every aside that breaks the title's promise.
-3. **"Clean" means cohesive, never plain.** Recaps always get stickers, chapter tags, split screens / grids, a pop-out, a
+3. **Social-first energy even for "premium" briefs.** Interview and alumni stories get keyword animation synced to the voice, words behind the speaker, a reveal after the hook and beat-cut photo montages (editorial-kinetic.md); restraint goes into the typography, not the pacing (client: "too slow and melancholic").
+   **"Clean" means cohesive, never plain.** Recaps always get stickers, chapter tags, split screens / grids, a pop-out, a
    transition vocabulary and an SFX on every graphic. Formal speaker videos get restrained, elegant type instead.
 4. **Text only on calm areas:** never on faces, gesturing hands, other text, or signage / banners in the footage. One big
-   word mark beats a stacked title block. The word **SIU is always crimson/red**. No emoji.
+   word mark beats a stacked title block. **"SIU" is always the official logo image** (client's `SIU.png`, red #BA2029),
+   never typed in a font (school rule 2026-12-02). No emoji.
+   **School text rule (2026-12-02): no WHITE text, no outline/stroke on any text.** Palette: beige #EBD9BB, gold-beige
+   #E6C690, logo red #BA2029, soft drop shadow only, chosen per background. **High contrast** comes from measuring each
+   text against the pixels behind it; light words on a bright set get a soft dark halo layer (layered-behind-text.md). **No dark text boxes that can touch another line**; bars are
+   sized to their text and an overlap check runs at build time. Emphasise **"cựu sinh viên SIU"** whenever a guest says it.
+   **Nothing that looks AI-generated:** no generic bokeh / particle backgrounds, no synthesised SFX in deliveries; use the
+   footage or real photos (blurred, graded) behind graphics and real recorded SFX (editorial-kinetic.md).
 5. **Official assets:** real school emblems, partner logos, the official SIU animated outro. Ask for them; never redraw.
 6. **Speed 1× or exactly 2×**; slow motion only from interpolated sources. **A bad face must never be what the viewer
    sees** (closed eye, blink, smiling squint, looking down, mouth half open mid-word, grimace) on the MAIN face of the shot (the person talking, or the subject the shot is about), at:
@@ -49,8 +60,8 @@ project** on their own PC and edit it. The client publishes from that project, s
 | 2. Plan | Register (recap or formal); story blocks; shot list; text list with positions; music + structure | `references/story-pacing.md`, `house-style.md`, `client-taste.md`, `music_check.py` | `CUT_PLAN.md` shown to the user before building |
 | 3. Prepare media | Grade per clip (CFR proxies, voice clean); slow-mo sources; freeze stills with eyes checked; cut-outs; SFX; transparent graphic layers | `grade_lut.py`, `slowmo.py`, `crop_sheet.py`, `cutout.py`, `sfx_gen.py`; `references/footage-qa.md`, `remotion-layers.md` | Before/after colour sheet; eye crops checked |
 | 4. Build | Edit `build.py` (copy of `templates/build_template.py`): cuts, texts, music gains, SFX; run it (CapCut closed) | `capcut_kit.py`; `references/capcut-pipeline.md` | Draft written; `CUT_PLAN.md`; `qa/boxes.json`; each source once |
-| 5. QA | Text placement; open in CapCut and check sections, text sizes, music envelope, animations (no ⚠); export 1080p; smoothness; black frames; master | `textcheck.py`, `smoothness.py`, `master.py --copy-video`; `references/capcut-gui.md`, `qa-checklist.md` | Every checklist item passed or reported |
-| 6. Hand-over | Package the zip; install test under another name from a Unicode path; send a < 30 MB preview; client message | `Project.package()`; `references/capcut-handover.md` | Zip installs and opens complete |
+| 5. QA | Overlap check (build fails on overlaps); still checks of baked layers; text placement; install test; optionally open in CapCut for a few screenshots (no export) | `textcheck.py`; `references/capcut-gui.md`, `qa-checklist.md` | Every checklist item passed or reported; say what was not looked at |
+| 6. Hand-over | Package the zip; install test under another name from a Unicode path; client message. **No MP4 / preview** unless the user asks | `Project.package()`; `references/capcut-handover.md` | Zip installs and opens complete |
 | 7. Learn | Add any new mistake or client edit to `lessons-learned.md` / `client-taste.md`; update project memory | — | Skill updated |
 
 Revisions: change `build.py`, re-run it, re-export. Never patch a draft by hand in JSON after CapCut has opened it.
@@ -67,7 +78,7 @@ Revisions: change `build.py`, re-run it, re-export. Never patch a draft by hand 
 | `grade_lut.py` | Per-clip LUT grade → CFR proxies; `--keep-sat`, `--audio clean`, `--sheet`. |
 | `slowmo.py` | 4× motion-interpolated slow-motion source. |
 | `cutout.py` | Person cut-out sticker (rembg) for pop-outs. |
-| `sfx_gen.py` | Licence-free synthesised SFX kit. |
+| `sfx_gen.py` | Synthesised SFX kit: drafts / placeholders only. Deliveries use real recorded SFX (Mixkit Sound Effects Free License: `assets.mixkit.co/active_storage/sfx/<id>/<id>-preview.mp3`, see audio.md). |
 | `music_check.py` | Tempo, beat grid, drops, section changes, loopiness, `--lyrics`. |
 | `lang_id.py` | Language per speech stretch + transcript; flags hallucinations. |
 | `score_text.py` | Score candidate transcripts against the audio (forced alignment). |
@@ -75,6 +86,7 @@ Revisions: change `build.py`, re-run it, re-export. Never patch a draft by hand 
 | `smoothness.py` | Repeated-frame / cadence stutter per shot of a render. |
 | `master.py` | −14 LUFS master; `--copy-video` for CapCut exports; `--preview` 720p. |
 
+`templates/behind_layers_*_example.py`: the Nam 4-scene fix (layered behind-speaker words + logo letters).
 `templates/build_template.py`: the CapCut-first build skeleton (styles for stickers, chapter tags, subtitles, formal lines,
 display type; source-once and length asserts; writes the draft, `CUT_PLAN.md`, `qa/boxes.json`, the client zip).
 Requirements: `scripts/requirements.txt` + ffmpeg + CapCut desktop (tested 9.8).
@@ -94,12 +106,15 @@ Requirements: `scripts/requirements.txt` + ffmpeg + CapCut desktop (tested 9.8).
 | `capcut-handover.md` | Zip, installer, client test, client message |
 | `capcut-gui.md` | Opening, checking and exporting in CapCut with computer-use |
 | `remotion-layers.md` | Graphics CapCut cannot build, as transparent layers |
+| `layered-behind-text.md` | Words behind a speaker as editable layers (picture < text < person cut-out), matte QA, halos, fixing only some scenes of a client's cut |
+| `editorial-kinetic.md` | Interview / alumni / speaker stories for social: keyword animation, words behind the speaker, card montage, reveal, music options |
 | `tools-and-mcp.md` | Free tools and CapCut MCP servers: what to use and why |
 | `qa-checklist.md` | Before every delivery |
 
 ## Working with this user
 - They write in Vietnamese or English; answer in the language of their message. Client-facing text is Vietnamese.
-- They judge by watching on a phone: send the 720p preview with SendUserFile; masters stay on the PC.
+- They review in CapCut themselves and export when everything is approved: deliver the CapCut project (zip + installed
+  draft), not MP4s. Send stills (contact sheets) only if useful.
 - They forward client feedback verbatim (docx, chat). Treat every point as a checklist item and answer point by point.
 - They pick music well by ear: offer candidates, let them choose, then verify numerically.
 - Ask before spending credits (Higgsfield) or installing new tools; ask before controlling CapCut (explain why).

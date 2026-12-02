@@ -59,12 +59,19 @@ FONTFILE = {"Montserrat": "Montserrat-Bold.otf", "Anton": "Anton-Regular.ttf", "
             "Prata_Regular": "Prata-Regular.ttf", "Classic": "TikTok-Display-Medium.ttf", "Coiny_Regular": "Coiny-Regular.ttf"}
 
 
+def font_file(name):
+    """Font file CapCut downloaded (its effect cache), else scripts/fonts/ (cache gets cleared; .otf may ship as .ttf)."""
+    stem = os.path.splitext(name)[0]
+    hits = glob.glob(os.path.join(CACHE, "*", "*", name)) + glob.glob(os.path.join(HERE, "fonts", stem + ".*"))
+    return hits[0] if hits else None
+
+
 def text_width(text, font_name, px, spacing=0.0):
     """Rendered width (px) of the widest line, measured on the font file CapCut downloaded (None if not cached yet)."""
     from PIL import ImageFont
-    hits = glob.glob(os.path.join(CACHE, "*", "*", FONTFILE.get(font_name, "~none~")))
-    if not hits: return None
-    f = ImageFont.truetype(hits[0], max(1, int(round(px))))
+    path = font_file(FONTFILE.get(font_name, "~none~"))
+    if not path: return None
+    f = ImageFont.truetype(path, max(1, int(round(px))))
     return max(f.getlength(line) + len(line) * spacing * 0.05 * px for line in text.split("\n"))
 
 

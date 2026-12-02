@@ -9,6 +9,15 @@ phong cách khách hàng đã duyệt, rồi giao cho bạn:
 
 > Tài liệu này viết cho người **không rành kỹ thuật**. Bạn chỉ cần làm theo từng bước, không cần biết lập trình.
 
+**Có gì mới (v1.1.0, 12/2026):**
+- Quy định chữ mới của trường: **không dùng chữ màu trắng, không viền chữ**. Dùng màu be, vàng be và đỏ SIU.
+  Chữ **"SIU" luôn là logo gốc** (file `SIU.png`), không gõ bằng font.
+- Chữ "nằm sau lưng người nói" giờ là **từng lớp riêng trong CapCut**: nền, chữ (sửa được) và người đã tách nền nằm trên
+  chữ. Khách tự đổi chữ, màu, cỡ được mà không cần nhờ dựng lại.
+- Có thể **chỉ sửa vài cảnh** trong video khách đã tự chỉnh: Claude dò đúng mốc thời gian trên bản của khách và
+  giao riêng các cảnh đó (không nhạc, cách nhau 1 giây màn đen).
+- Kiểm tra lớp tách người kỹ hơn, để không "ăn" nhầm người trong ảnh poster phía sau.
+
 ---
 
 ## Mục lục
@@ -207,6 +216,13 @@ rồi xuất lại video và project CapCut.
 
 **Claude sẽ:** đọc từng ý, sửa đúng từng ý, và báo lại từng điểm đã sửa như thế nào.
 
+Chỉ sửa vài cảnh trong bản khách đã tự chỉnh:
+
+```text
+Khách chỉ muốn sửa chữ ở 4 cảnh (0:14–0:18, 1:09–1:11, 2:05–2:07, 2:38–2:46) trên video này: <link Drive>.
+Góp ý trong feedback.docx. Chỉ xuất 4 cảnh đó thành project CapCut, không nhạc nền.
+```
+
 ### 5.4. Kiểm tra nhạc nền trước khi dùng
 
 ```text
@@ -320,7 +336,7 @@ siu-video-editing-skill/
 ├── .claude-plugin/            ← để cài dạng plugin (Cách 3)
 └── skills/siu-video-editing/  ← chính là skill
     ├── SKILL.md               ← "sổ tay" Claude đọc đầu tiên: quy tắc bắt buộc + quy trình 8 bước
-    ├── references/            ← 14 tài liệu chuyên sâu
+    ├── references/            ← 16 tài liệu chuyên sâu
     │   ├── lessons-learned.md     các lỗi đã mắc, nguyên nhân và cách tránh
     │   ├── client-taste.md        khách đã sửa gì trong 2 video đã duyệt, và vì sao
     │   ├── house-style.md         màu, font, vị trí chữ, sticker, lower-third, phụ đề của SIU
@@ -334,10 +350,13 @@ siu-video-editing-skill/
     │   ├── intake.md              câu hỏi cần hỏi khách trước khi dựng
     │   ├── tools-and-mcp.md       so sánh các công cụ CapCut miễn phí cho Claude
     │   ├── remotion-layers.md     đồ hoạ động mà CapCut không tự làm được
+    │   ├── editorial-kinetic.md   video phỏng vấn / cựu sinh viên: chữ theo lời nói, chữ sau lưng người nói
+    │   ├── layered-behind-text.md chữ sau lưng người nói thành lớp sửa được; chỉ sửa vài cảnh
     │   └── qa-checklist.md        danh sách kiểm tra trước khi giao
     ├── scripts/               ← công cụ tự động (Python / PowerShell)
     │   ├── capcut_kit.py          tạo project CapCut nhiều lớp + đóng gói cho khách
     │   ├── capcut_install/        file cài project gửi kèm cho khách
+    │   ├── fonts/                 font Anton, Montserrat dự phòng (giấy phép OFL)
     │   ├── grade_lut.py           chỉnh màu đều giữa các clip
     │   ├── music_check.py         kiểm tra nhạc: nhịp, cao trào, lặp, có lời
     │   ├── lang_id.py             nhận biết đoạn nào nói tiếng gì + chép lời
@@ -347,7 +366,7 @@ siu-video-editing-skill/
     │   ├── smoothness.py          phát hiện chỗ video bị giật
     │   ├── master.py              chuẩn âm lượng -14 LUFS + bản xem trước 720p
     │   └── …                      probe, contact_sheet, slowmo, cutout, sfx_gen
-    └── templates/build_template.py   ← khung dựng project CapCut
+    └── templates/             ← khung dựng project CapCut + ví dụ sửa 4 cảnh (behind_layers_*)
 ```
 
 ---

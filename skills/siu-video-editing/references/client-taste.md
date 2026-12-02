@@ -69,3 +69,21 @@ with "Đối với sinh viên ngành quản trị kinh doanh chúng em, chuyến
    grids, pop-outs, SFX.
 8. **Subtitles say what the speaker meant, in natural Vietnamese**, from the client's text; blank beats wrong.
 9. **The CapCut project is the product.** It must look finished on its own; render-only details do not exist for the client.
+
+## 3. SIU Alumni "Lê Bá Thành Nam (OCB)" (3:30 interview story) — client feedback on v1/v2 (2026-11-27)
+| Element | Ours (v1/v2) | Client | Rule |
+|---|---|---|---|
+| Mood | Elegant calm documentary, piano / Bach Air under the voice | **"too slow and melancholic"**; wants **pride, inspiration, excitement**, "Look at what our SIU alumnus has achieved!" | Alumni / success stories are celebratory even when the brief says "premium documentary". Brighter grade, upbeat music, keyword animation. See editorial-kinetic.md. |
+| Hook | Interview cuts + 2 photo flashes, no text | Animated keywords from the voice-over, rhythmic cuts, a **strong reveal** at the end of the hook | One keyword per soundbite, behind-subject words, flash into a reveal card. |
+| Montage | 11 photos, cross-fades, elegant lower-left text | Faster, **playful**, lively motion, texts appearing dynamically | Beat-cut flying photo cards, ≥ 1 s per photo. |
+| B-roll | Photos matched by topic | "Not always closely connected to the interview" | Tie each photo to the exact phrase AND put that phrase's keyword on screen, so the link is visible. |
+| Typography | Few, small, restrained texts | Keyword animations, quote highlights, kinetic typography, emphasis words (like the reference) | Editorial but bold: Anton keywords, gold italic lead-ins, giant words behind the speaker, pills. |
+| Music | Chosen by us | **Send options first** (uplifting / modern energetic / cinematic triumphant); climax on the thank-you | Always offer 3 directions with previews; land the track's swell on the emotional ending. |
+| Also (user) | "nhạc phèn" (stock corporate piano), "khung hình dựt dựt", "ảnh lặp" | — | lessons H9–H11. |
+| Lettering (v5) | v4 slanted SIU bars under keywords | **Back to the v3 lettering**: cream Anton keywords, gold Anton accents, gold Playfair italic lead-ins in a dark rounded box, 弹入 pops | The v3 look is the approved style; keep it and only fix overlaps (own-size boxes + overlap check) and contrast (per-text measured colour). |
+
+
+## School text rule (2026-12-02, Nam reel 4-scene fix) — overrides earlier colour advice
+- No white text, no outline/stroke on any text; beige / gold-beige / red picked per background; clean monochrome, cinematic.
+- Every "SIU" = the official logo image (SIU.png), never a font. Red = the logo's red #BA2029.
+- The client edits the final cut herself and asks for single scenes back as layered CapCut projects (text, images, effects separate), no music.

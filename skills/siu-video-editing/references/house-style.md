@@ -73,7 +73,7 @@ the hook (many moments at once). CapCut: one clip per panel with a rectangle mas
 person (rembg cut-out with a white outline) springs out of the card, shutter SFX, sticker above.
 
 **Kinetic chant words.** Coiny words popping in sync with a real chant ("I love SIU!"), placed in the empty part of the
-frame (lower grid panels in the approved hook), "SIU" crimson with a white outline.
+frame (lower grid panels in the approved hook), "SIU" = the official logo image (no typed SIU, no outline).
 
 **Outro.** The official animated SIU logo sting (ask the client for the file). Never recreate the SIU logo or the SIUTV
 "EYES ON SIU" sting; concentric brand rings as a nod are fine.

@@ -40,6 +40,12 @@ acompressor=threshold=-24dB:ratio=2.5:attack=10:release=150:makeup=2, loudnorm=I
 - Use the real sound of chants and cheers; it is the best hook material.
 
 ## 5. SFX
+- **Use real recorded SFX in deliveries** (user v3 review: the synthesised kit "nghe khá giống AI"). Free + commercial:
+  Mixkit Sound Effects (categories whoosh, swoosh, transition, pop, click, impact, riser, cinematic, camera; preview mp3 =
+  full file). Proven picks (ids): 166 fast small sweep, 1461 short wind swoosh, 3005 explainer light pop, 2902 movie impact
+  intro, 772 quick zoom impact, 790 cinematic trailer riser, 2350 magic sparkle whoosh, 1133 camera shutter (photo cards),
+  1125 typewriter soft click (lists). Normalise each to −20 LUFS / −3 dBTP before use. CapCut's in-app SFX library cannot be
+  inserted from a script (no resource ids); the client may swap sounds there.
 - `python scripts/sfx_gen.py sfx/`: synthesised, licence-free whoosh, swish, riser, impact, glitch, pop, bubble, shutter,
   sparkle, tick + contextual bee, sizzle, splash, horn, ka-ching, heart.
 - Recap: a cue on every transition and graphic (whoosh 0.2–0.3 s before a cut, pop on a sticker, shutter on a freeze,
