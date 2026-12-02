@@ -1,6 +1,6 @@
 ---
 name: siu-video-editing
-description: Complete method, house style and CapCut toolkit for editing videos for Saigon International University (SIU / ĐH Quốc tế Sài Gòn, TikTok @dhquoctesaigon, SIUTV) - field-trip and event recaps, lecturer / VIP speech reels, campus reels for Facebook Reels / TikTok (9:16, plus an optional 16:9 copy) - delivered as a final MP4 AND an editable, layered CapCut project the client can install and edit on their own PC. Use whenever the user asks to edit, cut, recap, subtitle, re-edit or polish a video for SIU / SIUers / a SIU faculty or partner school, mentions "dhquoctesaigon", "SIUTV", "dựng video", "video recap", "reel cho trường", "lời chúc", "học tập thực tế", "project CapCut", "xuất dự án capcut", "khách tự chỉnh", or sends a brief or client feedback for such a video. Encodes every mistake and every client edit from the approved Mỹ Tho and tiếng Nga reels. Pair with short-form-video (safe zones) and, for motion-graphic layers, remotion-best-practices.
+description: Complete method, house style and CapCut toolkit for editing videos for Saigon International University (SIU / ĐH Quốc tế Sài Gòn, TikTok @dhquoctesaigon, SIUTV) - field-trip and event recaps, lecturer / VIP speech reels, campus reels for Facebook Reels / TikTok (9:16, plus an optional 16:9 copy) - delivered as an editable, layered CapCut project the client can install and edit on their own PC (the user exports the MP4 themself). Use whenever the user asks to edit, cut, recap, subtitle, re-edit or polish a video for SIU / SIUers / a SIU faculty or partner school, mentions "dhquoctesaigon", "SIUTV", "dựng video", "video recap", "reel cho trường", "lời chúc", "học tập thực tế", "project CapCut", "xuất dự án capcut", "khách tự chỉnh", or sends a brief or client feedback for such a video. Encodes every mistake and every client edit from the approved Mỹ Tho and tiếng Nga reels and the Lê Bá Thành Nam alumni story (school text rule - no white, no outline, SIU = logo). Pair with short-form-video (safe zones) and, for motion-graphic layers, remotion-best-practices.
 ---
 
 # SIU video editing
@@ -11,7 +11,7 @@ project** on their own PC and edit it. The client publishes from that project, s
 export ra video nữa, rất tốn thời gian… tôi sẽ tự vào CapCut xem và tự export"). The user reviews and exports in CapCut.
 
 ## Read first
-- `references/lessons-learned.md`: 45+ mistakes from three projects, each with its root cause and the check that prevents it.
+- `references/lessons-learned.md`: 80+ mistakes from four projects, each with its root cause and the check that prevents it.
 - `references/client-taste.md`: what the client changed in the two approved videos and why (measured, element by element).
   These are their preferences. Default to them.
 
@@ -72,6 +72,7 @@ Revisions: change `build.py`, re-run it, re-export. Never patch a draft by hand 
 | `capcut_kit.py` | Library: `Project` (tracks, video, text, music, audio, sfx, effect, keys, save, package). CLI: `--selftest`, `--fonts` (which CapCut fonts cover Vietnamese / Cyrillic), `--free` (elements pycapcut marks free). |
 | `capcut_install/` | `CAI_DAT_PROJECT.bat` + `cai_dat_project.ps1` + `HUONG_DAN.txt` template, shipped inside every client zip. |
 | `capcut_front.ps1` | Restore and maximise the CapCut window (it starts minimised); notes on closing stuck Pro popups. |
+| `diff_draft.py` | `<draft name> <our zip>`: what the user / client changed by hand in the live draft since our last package (lesson J3). |
 | `probe.py` | Inventory: duration, size, rotation, fps, VFR, HDR, audio streams; warnings. |
 | `contact_sheet.py` | Labelled frame grid (`--every 1`, `--safe` overlay). |
 | `crop_sheet.py` | Eye / face crops over a time range at 0.1 s to choose freeze frames. |
@@ -119,3 +120,10 @@ Requirements: `scripts/requirements.txt` + ffmpeg + CapCut desktop (tested 9.8).
 - They pick music well by ear: offer candidates, let them choose, then verify numerically.
 - Ask before spending credits (Higgsfield) or installing new tools; ask before controlling CapCut (explain why).
 - Reports: what changed, measured numbers, what was not verified. No hedging on what was verified.
+- They and the client edit our draft between rounds: diff it before rebuilding and keep their fixes (lesson J3).
+
+## Usage budget (user asked how to stop video work burning the Claude limit, 2026-11-26)
+Looking costs more than coding. Measure with scripts (contact sheets, `textcheck.py`, `smoothness.py`, LUFS) instead of
+many screenshots; one CapCut open-and-check pass, not repeated GUI loops; batch all feedback points into one build;
+run renders / Whisper / rembg in the background and read only the log tail; keep state in `CUT_PLAN.md` + project memory
+so a fresh session per video can pick up; mechanical work (probe, transcribe, package) can go to a cheaper model.

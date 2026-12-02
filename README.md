@@ -9,6 +9,13 @@ phong cách khách hàng đã duyệt, rồi giao cho bạn:
 
 > Tài liệu này viết cho người **không rành kỹ thuật**. Bạn chỉ cần làm theo từng bước, không cần biết lập trình.
 
+**Có gì mới (v1.1.1, 12/2026):** rà lại toàn bộ các lần sửa video trước và bổ sung những điểm còn sót:
+- Không cắt câu khi người nói chưa nói hết (tránh cảm giác "nhảy vô miệng").
+- Khi đang có giọng đọc, tránh chèn cảnh có người khác đang nói hay hát, vì người xem sẽ thấy hình và tiếng lệch nhau.
+- Trước khi dựng bản mới, Claude so project CapCut với bản đã gửi (`scripts/diff_draft.py`) để giữ lại những chỗ bạn
+  hoặc khách đã tự sửa tay.
+- Thêm mục cách tiết kiệm lượt dùng Claude khi dựng video.
+
 **Có gì mới (v1.1.0, 12/2026):**
 - Quy định chữ mới của trường: **không dùng chữ màu trắng, không viền chữ**. Dùng màu be, vàng be và đỏ SIU.
   Chữ **"SIU" luôn là logo gốc** (file `SIU.png`), không gõ bằng font.
